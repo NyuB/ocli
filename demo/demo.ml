@@ -143,7 +143,7 @@ module App : Tty.Ansi_App with type command = Tea.no_command = struct
   let simply_lines lines =
     List.mapi
       (fun i l ->
-        Tty.{ row = i + 1; col = 1 }, Tty.Default_style.default_style, Tty.text l)
+         Tty.{ row = i + 1; col = 1 }, Tty.Default_style.default_style, Tty.text l)
       lines
   ;;
 

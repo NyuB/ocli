@@ -158,13 +158,15 @@ module Tests = struct
     let model = Test_App.init in
     Test_Platform.render (Test_App.view model);
     List.iter print_endline (Test_Platform.lines ());
-    [%expect {|
+    [%expect
+      {|
       1 2 3
         4 5 6
       7 8 9 |}];
     Test_Platform.render (Test_App.view (Qol.first @@ Test_App.update model Tty.Enter));
     List.iter print_endline (Test_Platform.lines ());
-    [%expect {|
+    [%expect
+      {|
         1 2 3
       4 5 6
         7 8 9 |}]

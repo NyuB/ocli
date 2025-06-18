@@ -22,9 +22,9 @@ let next_row_start Space.{ row_start; height; _ } = row_start + height
 type 'view component = Constraints.t -> 'view * Space.t
 
 let map
-  (f : 'a -> Space.t -> 'b * Space.t)
-  (component : 'a component)
-  (constraints : Constraints.t)
+      (f : 'a -> Space.t -> 'b * Space.t)
+      (component : 'a component)
+      (constraints : Constraints.t)
   : 'b * Space.t
   =
   let v, c = component constraints in
@@ -36,13 +36,13 @@ let to_ansi_view_component style (component : Tty.ansi_view_item_kind component)
   =
   map
     (fun item ({ col_start; row_start; _ } as size) ->
-      [ Tty.{ col = col_start; row = row_start }, style, item ], size)
+       [ Tty.{ col = col_start; row = row_start }, style, item ], size)
     component
 ;;
 
 let positioned_to_ansi_view_component
-  style
-  (component : (Tty.position * Tty.ansi_view_item_kind) list component)
+      style
+      (component : (Tty.position * Tty.ansi_view_item_kind) list component)
   : Tty.ansi_view_item list component
   =
   map
@@ -51,12 +51,12 @@ let positioned_to_ansi_view_component
 ;;
 
 let styled_to_ansi_view_item_component
-  (component : (Tty.style * Tty.ansi_view_item_kind) component)
+      (component : (Tty.style * Tty.ansi_view_item_kind) component)
   : Tty.ansi_view_item list component
   =
   map
     (fun (style, item) ({ col_start; row_start; _ } as size) ->
-      [ Tty.{ col = col_start; row = row_start }, style, item ], size)
+       [ Tty.{ col = col_start; row = row_start }, style, item ], size)
     component
 ;;
 
@@ -110,17 +110,17 @@ module Row_divided (M : Merge_views) = struct
     let v, col, max_height =
       List.fold_left
         (fun (v, col, max_height) (component, fraction) ->
-          let available = constraints.width * fraction / total in
-          let component_view, Space.{ height; width; _ } =
-            component
-              Constraints.
-                { col_start = col
-                ; row_start = constraints.row_start
-                ; width = available
-                ; height = constraints.height
-                }
-          in
-          M.merge v component_view, col + width, max max_height height)
+           let available = constraints.width * fraction / total in
+           let component_view, Space.{ height; width; _ } =
+             component
+               Constraints.
+                 { col_start = col
+                 ; row_start = constraints.row_start
+                 ; width = available
+                 ; height = constraints.height
+                 }
+           in
+           M.merge v component_view, col + width, max max_height height)
         (M.empty, constraints.col_start, 0)
         components
     in
@@ -169,17 +169,17 @@ module Column_divided (M : Merge_views) = struct
     let v, row, max_width =
       List.fold_left
         (fun (v, row, max_width) (component, fraction) ->
-          let available = constraints.height * fraction / total in
-          let component_view, Space.{ height; width; _ } =
-            component
-              Constraints.
-                { col_start = constraints.col_start
-                ; row_start = row
-                ; width = constraints.width
-                ; height = available
-                }
-          in
-          M.merge v component_view, row + height, max max_width width)
+           let available = constraints.height * fraction / total in
+           let component_view, Space.{ height; width; _ } =
+             component
+               Constraints.
+                 { col_start = constraints.col_start
+                 ; row_start = row
+                 ; width = constraints.width
+                 ; height = available
+                 }
+           in
+           M.merge v component_view, row + height, max max_width width)
         (M.empty, constraints.row_start, 0)
         components
     in
@@ -337,11 +337,11 @@ module Column_sliding (M : Merge_views) = struct
   ;;
 
   let component
-    ?(height_per_entry = 1)
-    (entry_component : int -> 'a -> M.view component)
-    (entries : 'a array)
-    cursor
-    (constraints : Constraints.t)
+        ?(height_per_entry = 1)
+        (entry_component : int -> 'a -> M.view component)
+        (entries : 'a array)
+        cursor
+        (constraints : Constraints.t)
     =
     let components = Array.mapi entry_component entries in
     let count = constraints.height / height_per_entry in

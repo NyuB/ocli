@@ -53,7 +53,8 @@ let%expect_test "Moving commits" =
     |}];
   let down_down_left = play_events [ Down; Down; Left ] up in
   print_render down_down_left;
-  [%expect {|
+  [%expect
+    {|
     pick: 1a 'A'
     pick: 3c 'C'
     pick: 2b 'B'
@@ -102,7 +103,8 @@ let%expect_test "Renaming" =
     |}];
   let cancel_typing = play_events [ Esc ] type_letters in
   print_render cancel_typing;
-  [%expect {|
+  [%expect
+    {|
     pick: 1a 'A'
     pick: 2b 'B'
     pick: 3c 'C'
@@ -161,7 +163,8 @@ let%expect_test "Fixup" =
 let%expect_test "Cannot fixup root entry" =
   let try_to_fixup_root = play_events [ Char 'f' ] Test_App.init in
   print_render try_to_fixup_root;
-  [%expect {|
+  [%expect
+    {|
     pick: 1a 'A'
     pick: 2b 'B'
     pick: 3c 'C'
@@ -223,7 +226,8 @@ let%expect_test "Display modified files along entries" =
     |}];
   let move_down = play_events [ Down ] A.init in
   print_render move_down;
-  [%expect {|
+  [%expect
+    {|
     pick: 1a 'A'
     pick: 2b 'B'
     pick: 3c 'C'
@@ -344,7 +348,8 @@ let%expect_test "CLI mode" =
     |}];
   let quitting = play_events [ Esc ] typing_command in
   print_render quitting;
-  [%expect {|
+  [%expect
+    {|
     pick: 1a 'A'
     pick: 2b 'B'
     pick: 3c 'C'
@@ -352,7 +357,8 @@ let%expect_test "CLI mode" =
     |}];
   let validate = play_events [ Enter ] typing_command in
   print_render validate;
-  [%expect {|
+  [%expect
+    {|
     pick: 1a 'A'
     pick: 2b 'B'
     pick: 3c 'C'
@@ -452,32 +458,37 @@ let%expect_test "Slide entry list to fit terminal rows" =
   and play_events = play_events_app A.update in
   let resized = play_events [ Size size ] A.init in
   print_render resized;
-  [%expect {|
+  [%expect
+    {|
     pick: 1a '(0)A'
     pick: 2b '(0)B'
     pick: 3c '(0)C'
     |}];
   (*End with a Right to make the current selected entry clear *)
   print_render (play_events [ Down; Right ] resized);
-  [%expect {|
+  [%expect
+    {|
     pick: 1a '(0)A'
     ▲▼ pick: 2b '(0)B'
     pick: 3c '(0)C'
     |}];
   print_render (play_events [ Down; Down; Right ] resized);
-  [%expect {|
+  [%expect
+    {|
     pick: 2b '(0)B'
     ▲▼ pick: 3c '(0)C'
     pick: 4d '(0)D'
     |}];
   print_render (play_events [ Down; Down; Down; Right ] resized);
-  [%expect {|
+  [%expect
+    {|
     pick: 3c '(0)C'
     ▲▼ pick: 4d '(0)D'
     pick: 1a '(1)A'
     |}];
   print_render (play_events [ Down; Down; Down; Down; Down; Down; Right ] resized);
-  [%expect {|
+  [%expect
+    {|
     pick: 2b '(1)B'
     ▲▼ pick: 3c '(1)C'
     pick: 4d '(1)D'

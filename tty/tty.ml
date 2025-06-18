@@ -295,8 +295,8 @@ end = struct
     let cursor_position = ref None in
     List.iter
       (fun (p, s, item) ->
-        tty_out_line (move p);
-        render_item s p cursor_position item)
+         tty_out_line (move p);
+         render_item s p cursor_position item)
       view;
     show_cursor_if_present !cursor_position;
     Out_channel.flush T.terminal_out

@@ -28,7 +28,8 @@ let%expect_test "Row and column components" =
   [%expect {| AAAAAAAAA |}];
   let column = [ line_b; line_b; line_b ] |> Col.component in
   print_render_to_left column;
-  [%expect {|
+  [%expect
+    {|
     BBB
     BBB
     BBB
@@ -38,26 +39,30 @@ let%expect_test "Row and column components" =
   and col_of_row_col = Col.component [ row; column ]
   and col_of_col_row = Col.component [ column; row ] in
   print_render_to_left row_of_row_col;
-  [%expect {|
+  [%expect
+    {|
     AAAAAAAAABBB
              BBB
              BBB
     |}];
   print_render_to_left row_of_col_row;
-  [%expect {|
+  [%expect
+    {|
     BBBAAAAAAAAA
     BBB
     BBB
     |}];
   print_render_to_left col_of_row_col;
-  [%expect {|
+  [%expect
+    {|
     AAAAAAAAA
     BBB
     BBB
     BBB
     |}];
   print_render_to_left col_of_col_row;
-  [%expect {|
+  [%expect
+    {|
     BBB
     BBB
     BBB
@@ -95,7 +100,8 @@ let%expect_test "Divided column" =
   and col_b = Col.component [ line_b; line_b; line_b ]
   and col_c = Col.component [ line_c; line_c; line_c ] in
   print_render @@ Col_divided.component [ col_a, 1; col_b, 1; col_c, 1 ];
-  [%expect {|
+  [%expect
+    {|
     A
     A
     A
@@ -107,7 +113,8 @@ let%expect_test "Divided column" =
     C
     |}];
   print_render @@ Col_divided.component [ col_a, 1; col_b, 3; col_c, 3 ];
-  [%expect {|
+  [%expect
+    {|
     A
     B
     B
@@ -117,7 +124,8 @@ let%expect_test "Divided column" =
     C
     |}];
   print_render @@ Col_divided.component [ col_a, 3; col_b, 1; col_c, 3 ];
-  [%expect {|
+  [%expect
+    {|
     A
     A
     A
@@ -127,7 +135,8 @@ let%expect_test "Divided column" =
     C
     |}];
   print_render @@ Col_divided.component [ col_a, 3; col_b, 3; col_c, 1 ];
-  [%expect {|
+  [%expect
+    {|
     A
     A
     A
@@ -151,7 +160,8 @@ let%expect_test "Sliding column" =
     print_render (Col_sliding.component (fun _ e -> e) (Array.of_list lines) i)
   in
   render_with_cursor 0;
-  [%expect {|
+  [%expect
+    {|
     Line 1
     Line 2
     Line 3
@@ -159,7 +169,8 @@ let%expect_test "Sliding column" =
     Line 5
     |}];
   render_with_cursor 5;
-  [%expect {|
+  [%expect
+    {|
       Line 4
       Line 5
       Line 6
@@ -167,7 +178,8 @@ let%expect_test "Sliding column" =
       Line 8
       |}];
   render_with_cursor 9;
-  [%expect {|
+  [%expect
+    {|
     Line 6
     Line 7
     Line 8

@@ -16,14 +16,14 @@ let string_of_custom_command Rebase.{ rename; explode } =
 let rebase_entry_testable : Rebase.rebase_entry Alcotest.testable =
   Alcotest.testable
     (fun fmt Rebase.{ command; message; sha1; custom } ->
-      Format.pp_print_string
-        fmt
-        (Printf.sprintf
-           "{ command = %s; message = \"%s\";  sha1 = \"%s\"; custom = %s }"
-           (Rebase.string_of_rebase_command command |> String.capitalize_ascii)
-           message
-           sha1
-           (string_of_custom_command custom)))
+       Format.pp_print_string
+         fmt
+         (Printf.sprintf
+            "{ command = %s; message = \"%s\";  sha1 = \"%s\"; custom = %s }"
+            (Rebase.string_of_rebase_command command |> String.capitalize_ascii)
+            message
+            sha1
+            (string_of_custom_command custom)))
     ( = )
 ;;
 

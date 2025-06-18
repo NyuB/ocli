@@ -102,9 +102,9 @@ let exec_initial_commit kept message =
 let exec_each_exploded_commit exploded message =
   List.concat_map
     (fun f ->
-      [ Printf.sprintf "git add %s" f
-      ; Printf.sprintf {|git commit -m '%s (Exploded from "%s")'|} f (escaped message)
-      ])
+       [ Printf.sprintf "git add %s" f
+       ; Printf.sprintf {|git commit -m '%s (Exploded from "%s")'|} f (escaped message)
+       ])
     exploded
 ;;
 
@@ -127,8 +127,8 @@ let git_todo_of_exploded_entry modified_files exploded entry =
 
 (** [git_todo_of_rebase_entry modified_files entry] returns the git rebase command line to execute to apply [entry], in git execution order. These lines are meant to be written to the rebase file handled to git to proceed with the rebase *)
 let git_todo_of_rebase_entry
-  (modified_files : string -> string list)
-  ({ custom; _ } as entry)
+      (modified_files : string -> string list)
+      ({ custom; _ } as entry)
   : string list
   =
   let exec_rename =
@@ -145,8 +145,8 @@ let git_todo_of_rebase_entry
 
     Note that it will not necessarily return 1 line for 1 entry, since a single entry can be translated to multiple git commands, such as intermediary {b exec}s. *)
 let git_todo_of_rebase_entries
-  (modified_files : string -> string list)
-  (entries : rebase_entry list)
+      (modified_files : string -> string list)
+      (entries : rebase_entry list)
   : string list
   =
   List.concat_map (git_todo_of_rebase_entry modified_files) entries
@@ -328,8 +328,9 @@ module App (Info : Rebase_info_external) :
     ;;
 
     let move_down ({ cursor; entries; _ } as model) =
-      if cursor >= Array.length entries - 1
-         || (cursor = 0 && entry_at_cursor_is_fixup model (cursor + 1))
+      if
+        cursor >= Array.length entries - 1
+        || (cursor = 0 && entry_at_cursor_is_fixup model (cursor + 1))
       then model
       else swap_entries model ~source_cursor:cursor ~target_cursor:(cursor + 1)
     ;;

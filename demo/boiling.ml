@@ -49,14 +49,18 @@ let fire_two = {| \|/     \|/ |}
 let fire_three = {| \|/ \|/ \|/ |}
 let no_smoke = ""
 
-let smoke_one = {|
+let smoke_one =
+  {|
     (
       )|}
+;;
 
-let smoke_two = {|      )   
+let smoke_two =
+  {|      )   
      (    (
     )    )
     (     )|}
+;;
 
 let smoke_three =
   {|        (

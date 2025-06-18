@@ -127,16 +127,16 @@ let view row_start col_start width t =
 let view_item_kind_testable : Tty.ansi_view_item_kind Alcotest.testable =
   Alcotest.testable
     (fun fmt item ->
-      match item with
-      | Tty.Cursor -> Format.pp_print_string fmt "Cursor"
-      | Tty.Text s -> Format.pp_print_string fmt (Printf.sprintf "Text \"%s\"" s))
+       match item with
+       | Tty.Cursor -> Format.pp_print_string fmt "Cursor"
+       | Tty.Text s -> Format.pp_print_string fmt (Printf.sprintf "Text \"%s\"" s))
     ( = )
 ;;
 
 let position_testable : Tty.position Alcotest.testable =
   Alcotest.testable
     (fun fmt Tty.{ row; col } ->
-      Format.pp_print_string fmt (Printf.sprintf "{ row = %d; col = %d }" row col))
+       Format.pp_print_string fmt (Printf.sprintf "{ row = %d; col = %d }" row col))
     ( = )
 ;;
 
