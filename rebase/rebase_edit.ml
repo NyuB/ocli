@@ -1,11 +1,11 @@
 (** Custom git-rebase editor *)
 
 module Terminal_platform_with_exit
-    (Terminal : Tty.Posix_terminal)
+    (Terminal : Tty_linux.Posix_terminal)
     (Target : sig
        val file : string
      end) : Tty.Ansi_Platform with type command = Rebase.rebase_app_command = struct
-  include Tty.Posix_terminal_platform (Terminal)
+  include Tty_linux.Posix_terminal_platform (Terminal)
 
   type command = Rebase.rebase_app_command
 

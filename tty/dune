@@ -4,6 +4,11 @@
  (libraries qol tea unix))
 
 (library
+ (name tty_linux)
+ (modules tty_linux)
+ (libraries tty unix))
+
+(library
  (name components)
  (modules components)
  (libraries tty))

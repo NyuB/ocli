@@ -10,7 +10,7 @@
  (public_name demo_tty)
  (name demo_main)
  (modules demo_main)
- (libraries demo qol tty unix))
+ (libraries demo qol tty tty_linux unix))
 
 (library
  (name boiling)
@@ -24,4 +24,4 @@
  (public_name demo_boiling)
  (name demo_boiling)
  (modules demo_boiling)
- (libraries boiling qol tty unix))
+ (libraries boiling qol tty tty_linux unix))

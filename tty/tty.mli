@@ -19,6 +19,21 @@ type ansi_event =
   | Char of char
 
 val string_of_ansi_event : ansi_event -> string
+val events_of_bytes : char list -> ansi_event list
+
+(** Ansi sequence to clear the screen. Moves cursor to the top left of the screen *)
+val clear_screen : char list
+
+val show_cursor : char list
+val hide_cursor : char list
+val save_cursor : char list
+val restore_cursor : char list
+
+(** Ansi sequence to move to the given position *)
+val move : position -> string
+
+(** Ansi sequence to ask the terminal for it's current dimensions *)
+val ask_dimensions : char list
 
 type color =
   | Black
@@ -71,17 +86,3 @@ end
 
 module Posix_style : functor (_ : Style_Default) -> Styling
 module Default_style : Styling
-
-module type Posix_terminal = sig
-  val terminal_in : Unix.file_descr
-  val terminal_out : Out_channel.t
-
-  module Style : Styling
-end
-
-module Posix_terminal_platform (_ : Posix_terminal) : sig
-  include Ansi_Platform with type command = Tea.no_command
-
-  (** Reset terminal display modifications such as cursor position or visibility that may have been altered for rendering *)
-  val restore_terminal_state : unit -> unit
-end
