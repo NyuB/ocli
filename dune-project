@@ -10,5 +10,6 @@
   (description
     "Minimal skeleton for terminal interaction using termios and terminal control sequences")
   (depends (ocaml (>= 5.3)) dune (alcotest :with-test)
-    (ocamlformat :with-test) (ppx_expect :with-test) (sexplib :with-test))
+    (ocamlformat :with-test) (ppx_expect :with-test) (sexplib :with-test)
+    (type_driven_search (= dev)))
   (tags (cli termios tty)))
